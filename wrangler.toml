@@ -1,0 +1,17 @@
+name = "kingshop"
+main = "src/index.js"
+compatibility_date = "2026-12-08"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*"]
+
+# بعداً اطلاعات دیتابیس واقعی خودت را در این بخش قرار بده.
+[[d1_databases]]
+binding = "DB"
+database_name = "YOUR_EXISTING_D1_DATABASE_NAME"
+database_id = "PASTE_YOUR_EXISTING_D1_DATABASE_ID"
+
+[vars]
+TURNSTILE_SITE_KEY = "PASTE_TURNSTILE_SITE_KEY"
