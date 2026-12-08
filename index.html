@@ -1,109 +1,215 @@
 <!doctype html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>KINGSHOP | فروشگاه محصولات گیمینگ</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#09080d">
+<title>KINGSHOP | فروشگاه گیمینگ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
 <style>
-:root{--bg:#09080d;--panel:#13101a;--panel2:#1b1524;--purple:#a855f7;--violet:#7026c9;--white:#f7f3fb;--muted:#a89eaf;--line:#30263b}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -25%,#251039 0,transparent 42%),var(--bg);color:var(--white);font-family:Vazirmatn,Arial,sans-serif}
-a{color:inherit;text-decoration:none}button,input{font:inherit}.container{width:min(1160px,calc(100% - 36px));margin:auto}
-.announcement{background:#160e20;border-bottom:1px solid #352344;color:#cdb4e9;font-size:11px;text-align:center;padding:7px}
-header{background:#0b0910f2;backdrop-filter:blur(16px);position:sticky;top:0;z-index:10;border-bottom:1px solid #2b2135}
-.head-wrap{padding:12px 0 0}.brand-row{display:flex;justify-content:center;align-items:center;padding:5px 0 12px}
-.brand{direction:ltr;display:inline-block;font-family:Georgia,'Times New Roman',serif;font-weight:900;font-size:clamp(43px,7vw,62px);letter-spacing:2px;line-height:1;background:linear-gradient(100deg,#08070b 0 25%,#f3edf9 27% 53%,#a94aff 55% 78%,#e9d8ff 80%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-stroke:1px #c79de9;filter:drop-shadow(0 0 11px #a855f766);position:relative}
-.brand:after{content:"";position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(165deg,transparent 0 8px,#271b33aa 9px 10px);mix-blend-mode:screen}
-.tools-row{display:grid;grid-template-columns:1fr minmax(240px,520px) 1fr;gap:12px;align-items:center;padding-bottom:12px}
-.actions{display:flex;gap:8px;align-items:center}.actions.right{justify-content:flex-start}.actions.left{justify-content:flex-end}
-.btn{border:1px solid #49345d;background:#17121f;color:#f7f3fb;border-radius:11px;padding:10px 14px;cursor:pointer;font-size:13px;white-space:nowrap;transition:.2s}
-.btn:hover{border-color:#b16aff;transform:translateY(-1px)}.btn.primary{border:0;background:linear-gradient(110deg,#7026c9,#a855f7);box-shadow:0 6px 22px #8b35d533;font-weight:700}
-.search{display:flex;align-items:center;gap:10px;background:#17131f;border:1px solid #382b48;border-radius:12px;padding:11px 14px;color:#b9a8c8;width:100%}.search input{background:none;border:0;outline:0;color:white;width:100%;min-width:0;font-size:13px}
-.nav{display:flex;align-items:center;gap:27px;padding:0 0 12px;color:#c4bacd;font-size:13px;overflow-x:auto;white-space:nowrap;scrollbar-width:none}.nav::-webkit-scrollbar{display:none}.nav a:hover,.nav .active{color:#c28cff}
-.hero{padding:30px 0 18px}.hero-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.game-banner{position:relative;min-height:250px;overflow:hidden;border:1px solid #473058;border-radius:20px;padding:25px;display:flex;flex-direction:column;justify-content:flex-end;background:radial-gradient(circle at 75% 30%,#6330a0 0,transparent 42%),linear-gradient(120deg,#171020,#241333)}
-.game-banner.bf{background:radial-gradient(circle at 75% 30%,#4c4a71 0,transparent 43%),linear-gradient(120deg,#10121b,#21172c)}
-.game-banner:before{content:"";position:absolute;width:220px;height:220px;border:1px solid #d6b2ff55;border-radius:50%;right:48%;top:-75px;box-shadow:0 0 0 25px #a855f70b,0 0 0 55px #a855f708}
-.banner-art{position:absolute;left:22px;top:18px;font-size:100px;opacity:.85;filter:drop-shadow(0 0 22px #a855f788)}
-.game-banner h1{font-size:27px;margin:0 0 5px;z-index:1}.game-banner p{color:#c0b4ca;font-size:12px;margin:0 0 16px;z-index:1}.game-banner .btn{width:max-content;z-index:1}
-.section{padding:25px 0 10px}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:16px}.section-head h2{margin:0;font-size:21px}.section-head p{margin:5px 0 0;color:var(--muted);font-size:12px}.more{font-size:12px;color:#c99aff}
-.category-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
-.category{display:flex;align-items:center;gap:12px;padding:16px;background:linear-gradient(135deg,#1b1524,#100e16);border:1px solid var(--line);border-radius:15px;transition:.2s}.category:hover{border-color:#9453d4;transform:translateY(-3px)}.category .emoji{font-size:29px}.category b{font-size:13px;display:block}.category small{font-size:11px;color:var(--muted)}
-.shelf{display:flex;gap:15px;overflow-x:auto;padding:2px 2px 15px;scroll-snap-type:x mandatory;scrollbar-width:thin;scrollbar-color:#69418a transparent}.shelf::-webkit-scrollbar{height:5px}.shelf::-webkit-scrollbar-thumb{background:#684087;border-radius:8px}
-.product{flex:0 0 245px;scroll-snap-align:start;background:linear-gradient(145deg,#191522,#100e16);border:1px solid #30283b;border-radius:16px;overflow:hidden;transition:.2s}.product:hover{transform:translateY(-4px);border-color:#9250cb;box-shadow:0 12px 35px #7f2ac51a}
-.product-art{height:145px;display:grid;place-items:center;font-size:65px;background:radial-gradient(circle at 50% 40%,#4a2168,#21152e 60%,#15111d);position:relative}.product-art.fort{background:radial-gradient(circle at 50% 40%,#31548a,#17233a 60%,#10141e)}.product-art.battle{background:radial-gradient(circle at 50% 40%,#55506d,#252331 60%,#111018)}
-.product-info{padding:15px}.pill{font-size:10px;color:#d9b8ff;background:#321b49;border:1px solid #58347a;padding:4px 9px;border-radius:30px}.product h3{font-size:14px;margin:11px 0 5px}.desc{font-size:11px;color:var(--muted);line-height:1.8;min-height:38px}.price-row{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.price{color:#d5b3ff;font-weight:800;font-size:14px}
-.promo{margin:25px 0 35px;padding:23px;border:1px solid #573878;border-radius:18px;background:linear-gradient(100deg,#261239,#120e1a 65%);display:flex;justify-content:space-between;align-items:center;gap:18px}.promo h2{font-size:20px;margin:0 0 5px}.promo p{font-size:12px;color:#b9a9c5;margin:0}.promo-mark{font-size:50px}
-footer{border-top:1px solid #2c2335;background:#0d0b12;padding:30px 0 18px;color:#a89eaf}.footer-grid{display:grid;grid-template-columns:1.5fr 1fr 1fr;gap:25px}.footer-grid h3{color:white;font-size:14px}.footer-grid p,.footer-grid a{font-size:12px;line-height:2;color:#a89eaf}.copyright{border-top:1px solid #2a2232;margin-top:20px;padding-top:14px;font-size:11px;text-align:center}
-.auth-backdrop{position:fixed;inset:0;background:#050309d9;display:none;align-items:center;justify-content:center;padding:18px;z-index:30}
-.auth-card{width:min(420px,100%);background:#15101d;border:1px solid #68418a;border-radius:18px;padding:22px;box-shadow:0 20px 70px #000b;position:relative}
-.auth-card h2{margin:0 0 6px;font-size:21px}.auth-sub{color:#b8a9c5;font-size:12px;margin:0 0 18px}.auth-card label{display:block;font-size:12px;margin:12px 0 6px;color:#ded3e8}.auth-card input{width:100%;padding:12px;border-radius:10px;border:1px solid #443452;background:#0d0a12;color:#fff;outline:none}.auth-card input:focus{border-color:#a855f7}.auth-actions{display:flex;gap:8px;margin-top:16px}.auth-actions button{flex:1}.auth-close{position:absolute;left:15px;top:12px;background:none;border:0;color:#d9c8e8;font-size:23px;cursor:pointer}.auth-switch{background:none;border:0;color:#c99aff;cursor:pointer;font-size:12px;margin-top:14px}.auth-message{font-size:12px;min-height:20px;color:#ffb6c1;margin-top:8px}.turnstile-wrap{margin-top:12px;min-height:65px;overflow:hidden}
-.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#241432;border:1px solid #8950b5;border-radius:12px;padding:11px 17px;display:none;z-index:20;font-size:12px;max-width:90%;text-align:center}
-@media(max-width:760px){.container{width:calc(100% - 28px)}.tools-row{grid-template-columns:1fr 1fr;gap:9px}.search{grid-column:1/-1;grid-row:1}.actions{grid-row:2}.actions.right{justify-content:flex-start}.actions.left{justify-content:flex-end}.btn{padding:9px 12px}.nav{gap:22px}.hero-grid{grid-template-columns:1fr}.game-banner{min-height:205px}.banner-art{font-size:83px}.category-grid{grid-template-columns:1fr 1fr}.product{flex-basis:220px}.footer-grid{grid-template-columns:1fr 1fr}}
-@media(max-width:430px){.brand{font-size:48px}.category{padding:13px 10px;gap:8px}.category .emoji{font-size:24px}.category b{font-size:12px}.game-banner h1{font-size:23px}.product{flex-basis:205px}.footer-grid{grid-template-columns:1fr}}
-</style></head>
+:root{color-scheme:dark;--bg:#09080d;--panel:#15111d;--panel2:#20162c;--purple:#a855f7;--line:#34263f;--muted:#aa9db6;--white:#f8f4fc}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -18%,#29133c 0,transparent 42%),var(--bg);color:var(--white);font-family:Vazirmatn,Arial,sans-serif}
+a{color:inherit;text-decoration:none}button,input{font:inherit}.wrap{width:min(1160px,calc(100% - 32px));margin:auto}
+.notice{background:#180f22;border-bottom:1px solid #392449;text-align:center;padding:8px;color:#d4b8ec;font-size:11px}
+header{position:sticky;top:0;z-index:5;background:#0b0910ed;backdrop-filter:blur(16px);border-bottom:1px solid #2c2035}
+.brand{font:900 54px Georgia,serif;letter-spacing:3px;text-align:center;padding:15px 0 8px;direction:ltr;background:linear-gradient(100deg,#eee4fa,#a855f7 55%,#fff);color:transparent;background-clip:text;-webkit-background-clip:text;text-shadow:0 0 22px #a855f755}
+.tools{display:grid;grid-template-columns:1fr minmax(230px,520px) 1fr;gap:12px;align-items:center;padding-bottom:12px}
+.search{display:flex;gap:9px;align-items:center;background:#17121e;border:1px solid var(--line);border-radius:12px;padding:10px 13px}.search input{width:100%;border:0;outline:0;background:none;color:white}
+.btn{border:1px solid #4a355c;background:#17121e;color:white;border-radius:11px;padding:10px 14px;cursor:pointer;font-size:13px}.btn.primary{border:0;background:linear-gradient(110deg,#7026c9,#a855f7);font-weight:700}.btn:disabled{opacity:.5;cursor:not-allowed}
+.actions{display:flex;gap:8px}.actions.end{justify-content:flex-end}
+nav{display:flex;gap:26px;overflow:auto;white-space:nowrap;padding:0 0 13px;color:#c7bbd0;font-size:13px}nav a:hover{color:#d2a7ff}
+.hero{padding:26px 0 12px;display:grid;grid-template-columns:1fr 1fr;gap:15px}
+.banner{min-height:220px;border:1px solid #513565;border-radius:19px;padding:24px;display:flex;flex-direction:column;justify-content:flex-end;position:relative;overflow:hidden;background:radial-gradient(circle at 75% 25%,#66339a,transparent 43%),linear-gradient(120deg,#171020,#261335)}
+.banner.bf{background:radial-gradient(circle at 75% 25%,#55506d,transparent 43%),linear-gradient(120deg,#10121b,#21172c)}
+.banner .art{position:absolute;left:25px;top:13px;font-size:85px;opacity:.8}.banner h1{font-size:27px;margin:0 0 4px;direction:ltr;text-align:right}.banner p{color:#c6b8d1;font-size:12px;margin:0 0 14px}.banner .btn{width:max-content}
+.section{padding:25px 0 5px}.heading{display:flex;justify-content:space-between;align-items:end;margin-bottom:14px}.heading h2{font-size:20px;margin:0}.heading p{font-size:12px;color:var(--muted);margin:4px 0 0}
+.categories{display:grid;grid-template-columns:repeat(4,1fr);gap:11px}.category{display:flex;gap:10px;align-items:center;background:linear-gradient(130deg,#1d1627,#110e17);border:1px solid var(--line);border-radius:14px;padding:15px}.category span{font-size:27px}.category b{font-size:13px;display:block}.category small{font-size:11px;color:var(--muted)}
+.products{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.product{border:1px solid var(--line);border-radius:16px;overflow:hidden;background:linear-gradient(145deg,#1b1524,#100e16)}.product-art{height:135px;display:grid;place-items:center;font-size:60px;background:radial-gradient(circle,#4a2168,#21152e 60%,#15111d)}.product-art.blue{background:radial-gradient(circle,#31548a,#17233a 60%,#10141e)}.product-art.grey{background:radial-gradient(circle,#55506d,#252331 60%,#111018)}
+.product-info{padding:14px}.tag{font-size:10px;color:#dfc4fa;background:#321b49;border:1px solid #58347a;border-radius:30px;padding:4px 8px}.product h3{font-size:14px;margin:11px 0 5px}.product p{font-size:11px;color:var(--muted);line-height:1.9;min-height:42px;margin:0}.product-foot{display:flex;justify-content:space-between;align-items:center;margin-top:12px}.price{font-size:12px;color:#d8b8ff}
+.info{margin:27px 0 34px;border:1px solid #513565;border-radius:17px;padding:20px;background:linear-gradient(100deg,#261239,#120e1a)}.info h2{font-size:18px;margin:0 0 5px}.info p{font-size:12px;color:#c1b1cc;margin:0;line-height:2}
+footer{border-top:1px solid #2b2233;background:#0d0b12;padding:25px 0;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:18px;flex-wrap:wrap}
+.overlay{display:none;position:fixed;inset:0;z-index:20;background:#050309dc;align-items:center;justify-content:center;padding:16px}.modal{width:min(420px,100%);background:#17111f;border:1px solid #68418a;border-radius:18px;padding:22px;position:relative}.modal h2{margin:0 0 5px;font-size:21px}.sub{color:var(--muted);font-size:12px;margin:0 0 16px}.close{position:absolute;left:13px;top:8px;border:0;background:none;color:#d8c6e8;font-size:25px;cursor:pointer}.modal label{display:block;font-size:12px;margin:12px 0 6px}.modal input{width:100%;border:1px solid #493653;border-radius:10px;background:#0e0b13;color:white;padding:11px;outline:none}.modal input:focus{border-color:#b56aff}.rowbtn{display:flex;gap:8px;margin-top:15px}.rowbtn button{flex:1}.switch{border:0;background:none;color:#d0a0ff;cursor:pointer;font-size:12px;margin-top:13px}.message{min-height:22px;color:#ffb6c1;font-size:12px;margin-top:8px}.captcha{margin-top:12px;min-height:65px;overflow:hidden}
+.toast{display:none;position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:30;background:#241432;border:1px solid #8950b5;padding:11px 16px;border-radius:12px;font-size:12px;max-width:90%}
+@media(max-width:760px){.wrap{width:calc(100% - 26px)}.tools{grid-template-columns:1fr 1fr}.search{grid-column:1/-1;grid-row:1}.actions{grid-row:2}.actions.end{justify-content:flex-end}.hero{grid-template-columns:1fr}.banner{min-height:190px}.categories{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr}}
+@media(max-width:480px){.brand{font-size:47px}.products{grid-template-columns:1fr}.product{display:grid;grid-template-columns:110px 1fr}.product-art{height:100%;min-height:150px;font-size:43px}.product-info{padding:12px}.product p{min-height:0}.banner h1{font-size:23px}}
+</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head>
 <body>
-<div class="announcement">KINGSHOP | دنیای محصولات دیجیتال و گیمینگ</div>
-<header><div class="container head-wrap">
-<div class="brand-row"><a class="brand" href="#" aria-label="KING">KING</a></div>
-<div class="tools-row">
-<div class="actions right"><button class="btn" onclick="openAuth('register')">ورود / ثبت‌نام</button></div>
-<label class="search">⌕ <input id="search" placeholder="جستجوی محصول..." aria-label="جستجو"></label>
-<div class="actions left"><button class="btn primary" onclick="showCart()">سبد خرید · <span id="count">۰</span></button></div>
-</div>
-<nav class="nav"><a class="active" href="#">خانه</a><a href="#fortnite">فورتنایت</a><a href="#battlefield">بتلفیلد ۶</a><a href="#accessories">آیتم‌های بازی</a><a href="#accessories">اکسسوری گیمینگ</a><a href="#footer">پشتیبانی</a></nav>
+<div class="notice">KINGSHOP · فروشگاه محصولات دیجیتال و گیمینگ</div>
+<header><div class="wrap">
+  <div class="brand">KINGSHOP</div>
+  <div class="tools">
+    <div class="actions"><button class="btn" id="authButton" onclick="openAuth('login')">ورود / ثبت‌نام</button></div>
+    <label class="search">⌕ <input id="search" placeholder="جستجوی محصول..." aria-label="جستجوی محصول"></label>
+    <div class="actions end"><button class="btn primary" onclick="showCart()">سبد خرید · <span id="cartCount">۰</span></button></div>
+  </div>
+  <nav><a href="#">خانه</a><a href="#fortnite">فورتنایت</a><a href="#battlefield">بتلفیلد ۶</a><a href="#categories">دسته‌بندی‌ها</a><a href="#support">پشتیبانی</a></nav>
 </div></header>
-<main class="container">
-<section class="hero"><div class="hero-grid">
-<article class="game-banner"><div class="banner-art">🌀</div><h1>FORTNITE</h1><p>وی‌باکس، بتل‌پس و آیتم‌های فورتنایت</p><a class="btn primary" href="#fortnite">مشاهده محصولات</a></article>
-<article class="game-banner bf"><div class="banner-art">⚔️</div><h1>BATTLEFIELD 6</h1><p>بتل‌پس، توکن و محصولات دیجیتال بتلفیلد</p><a class="btn primary" href="#battlefield">مشاهده محصولات</a></article>
-</div></section>
-<section class="section" id="categories"><div class="section-head"><div><h2>دسته‌بندی فروشگاه</h2><p>محصول موردنظرت رو سریع پیدا کن</p></div></div>
-<div class="category-grid">
-<a class="category" href="#fortnite"><span class="emoji">🟣</span><div><b>وی‌باکس</b><small>Fortnite</small></div></a>
-<a class="category" href="#fortnite"><span class="emoji">🎟️</span><div><b>بتل‌پس فورتنایت</b><small>Battle Pass</small></div></a>
-<a class="category" href="#battlefield"><span class="emoji">🎖️</span><div><b>بتل‌پس بتلفیلد</b><small>Battlefield 6</small></div></a>
-<a class="category" href="#battlefield"><span class="emoji">🔷</span><div><b>توکن بتلفیلد</b><small>Battlefield 6</small></div></a>
-</div></section>
-<section class="section" id="fortnite"><div class="section-head"><div><h2>محصولات Fortnite</h2><p>وی‌باکس، بتل‌پس و آیتم‌های بازی</p></div><a class="more" href="#fortnite">مشاهده همه ←</a></div>
-<div class="shelf">
-<article class="product" data-name="وی باکس فورتنایت"><div class="product-art fort">💎</div><div class="product-info"><span class="pill">نمونه نمایشی</span><h3>وی‌باکس فورتنایت</h3><div class="desc">محصول نمونه؛ مقدار و قیمت پس از تعیین موجودی درج می‌شود.</div><div class="price-row"><span class="price">قیمت نامشخص</span><button class="btn primary" onclick="addToCart('وی‌باکس فورتنایت')">جزئیات</button></div></div></article>
-<article class="product" data-name="بتل پس فورتنایت"><div class="product-art fort">🎟️</div><div class="product-info"><span class="pill">نمونه نمایشی</span><h3>بتل‌پس فورتنایت</h3><div class="desc">محصول نمونه؛ جزئیات پلن و شرایط فعال‌سازی بعداً اضافه می‌شود.</div><div class="price-row"><span class="price">قیمت نامشخص</span><button class="btn primary" onclick="addToCart('بتل‌پس فورتنایت')">جزئیات</button></div></div></article>
-<article class="product" data-name="آیتم و باندل فورتنایت"><div class="product-art fort">🎁</div><div class="product-info"><span class="pill">به‌زودی</span><h3>آیتم و باندل فورتنایت</h3><div class="desc">جایگاه محصولات دیجیتال و آیتم‌های بازی.</div><div class="price-row"><span class="price">به‌زودی</span><button class="btn" onclick="toast('این دسته به‌زودی فعال می‌شود.')">جزئیات</button></div></div></article>
-</div></section>
-<section class="section" id="battlefield"><div class="section-head"><div><h2>محصولات Battlefield 6</h2><p>بتل‌پس، توکن و محتوای دیجیتال</p></div><a class="more" href="#battlefield">مشاهده همه ←</a></div>
-<div class="shelf">
-<article class="product" data-name="توکن بتلفیلد ۶"><div class="product-art battle">🔷</div><div class="product-info"><span class="pill">نمونه نمایشی</span><h3>توکن Battlefield 6</h3><div class="desc">محصول نمونه؛ مقدار و قیمت پس از تعیین موجودی درج می‌شود.</div><div class="price-row"><span class="price">قیمت نامشخص</span><button class="btn primary" onclick="addToCart('توکن Battlefield 6')">جزئیات</button></div></div></article>
-<article class="product" data-name="بتل پس بتلفیلد ۶"><div class="product-art battle">🎖️</div><div class="product-info"><span class="pill">نمونه نمایشی</span><h3>بتل‌پس Battlefield 6</h3><div class="desc">محصول نمونه؛ جزئیات نسخه و شرایط فعال‌سازی بعداً اضافه می‌شود.</div><div class="price-row"><span class="price">قیمت نامشخص</span><button class="btn primary" onclick="addToCart('بتل‌پس Battlefield 6')">جزئیات</button></div></div></article>
-<article class="product" data-name="آیتم های بتلفیلد"><div class="product-art battle">📦</div><div class="product-info"><span class="pill">به‌زودی</span><h3>آیتم‌های Battlefield 6</h3><div class="desc">جایگاه بسته‌ها و محتوای دیجیتال بازی.</div><div class="price-row"><span class="price">به‌زودی</span><button class="btn" onclick="toast('این دسته به‌زودی فعال می‌شود.')">جزئیات</button></div></div></article>
-</div></section>
-<section class="promo" id="accessories"><div><h2>اکسسوری‌ها و آیتم‌های جانبی بازی</h2><p>اسکین‌ها، باندل‌ها و محصولات دیجیتال منتخب؛ نه تجهیزات فیزیکی کامپیوتر.</p></div><div class="promo-mark">👾</div></section>
+<main class="wrap">
+  <section class="hero">
+    <article class="banner"><div class="art">🌀</div><h1>FORTNITE</h1><p>وی‌باکس و محصولات فورتنایت</p><a class="btn primary" href="#fortnite">دیدن محصولات</a></article>
+    <article class="banner bf"><div class="art">⚔️</div><h1>BATTLEFIELD 6</h1><p>توکن و محتوای دیجیتال بتلفیلد</p><a class="btn primary" href="#battlefield">دیدن محصولات</a></article>
+  </section>
+  <section class="section" id="categories"><div class="heading"><div><h2>دسته‌بندی فروشگاه</h2><p>محصول موردنظرت را پیدا کن</p></div></div>
+    <div class="categories">
+      <a class="category" href="#fortnite"><span>💎</span><div><b>وی‌باکس</b><small>Fortnite</small></div></a>
+      <a class="category" href="#fortnite"><span>🎟️</span><div><b>بتل‌پس</b><small>Fortnite</small></div></a>
+      <a class="category" href="#battlefield"><span>🎖️</span><div><b>بتل‌پس</b><small>Battlefield 6</small></div></a>
+      <a class="category" href="#battlefield"><span>🔷</span><div><b>توکن</b><small>Battlefield 6</small></div></a>
+    </div>
+  </section>
+  <section class="section" id="fortnite"><div class="heading"><div><h2>محصولات Fortnite</h2><p>نمونه‌های اولیه؛ قیمت و موجودی هنوز تنظیم نشده</p></div></div>
+    <div class="products">
+      <article class="product" data-name="وی باکس فورتنایت"><div class="product-art blue">💎</div><div class="product-info"><span class="tag">نمونه اولیه</span><h3>وی‌باکس فورتنایت</h3><p>مقدار، قیمت و شرایط تحویل پس از تعیین موجودی درج می‌شود.</p><div class="product-foot"><span class="price">قیمت تعیین نشده</span><button class="btn" onclick="toast('جزئیات محصول پس از ثبت موجودی فعال می‌شود.')">جزئیات</button></div></div></article>
+      <article class="product" data-name="بتل پس فورتنایت"><div class="product-art blue">🎟️</div><div class="product-info"><span class="tag">نمونه اولیه</span><h3>بتل‌پس فورتنایت</h3><p>نسخه و شرایط فعال‌سازی پس از تکمیل اطلاعات اضافه می‌شود.</p><div class="product-foot"><span class="price">قیمت تعیین نشده</span><button class="btn" onclick="toast('جزئیات محصول پس از ثبت موجودی فعال می‌شود.')">جزئیات</button></div></div></article>
+      <article class="product" data-name="آیتم فورتنایت"><div class="product-art">🎁</div><div class="product-info"><span class="tag">به‌زودی</span><h3>آیتم و باندل</h3><p>جایگاه بسته‌ها و آیتم‌های دیجیتال فورتنایت.</p><div class="product-foot"><span class="price">به‌زودی</span><button class="btn" onclick="toast('این بخش هنوز فعال نیست.')">جزئیات</button></div></div></article>
+    </div>
+  </section>
+  <section class="section" id="battlefield"><div class="heading"><div><h2>محصولات Battlefield 6</h2><p>نمونه‌های اولیه؛ قیمت و موجودی هنوز تنظیم نشده</p></div></div>
+    <div class="products">
+      <article class="product" data-name="توکن بتلفیلد ۶"><div class="product-art grey">🔷</div><div class="product-info"><span class="tag">نمونه اولیه</span><h3>توکن Battlefield 6</h3><p>مقدار و قیمت پس از تعیین موجودی درج می‌شود.</p><div class="product-foot"><span class="price">قیمت تعیین نشده</span><button class="btn" onclick="toast('جزئیات محصول پس از ثبت موجودی فعال می‌شود.')">جزئیات</button></div></div></article>
+      <article class="product" data-name="بتل پس بتلفیلد"><div class="product-art grey">🎖️</div><div class="product-info"><span class="tag">نمونه اولیه</span><h3>بتل‌پس Battlefield 6</h3><p>نسخه و شرایط فعال‌سازی بعداً اضافه می‌شود.</p><div class="product-foot"><span class="price">قیمت تعیین نشده</span><button class="btn" onclick="toast('جزئیات محصول پس از ثبت موجودی فعال می‌شود.')">جزئیات</button></div></div></article>
+      <article class="product" data-name="آیتم بتلفیلد"><div class="product-art grey">📦</div><div class="product-info"><span class="tag">به‌زودی</span><h3>بسته‌های دیجیتال</h3><p>جایگاه بسته‌ها و محتوای دیجیتال بازی.</p><div class="product-foot"><span class="price">به‌زودی</span><button class="btn" onclick="toast('این بخش هنوز فعال نیست.')">جزئیات</button></div></div></article>
+    </div>
+  </section>
+  <section class="info" id="support"><h2>پشتیبانی KINGSHOP</h2><p>برای فعال‌سازی محصولات، اطلاعات سفارش و روش تحویل باید پیش از فروش واقعی تکمیل شود. در این نسخه پرداخت آنلاین و ثبت سفارش واقعی فعال نیست.</p></section>
 </main>
-<footer id="footer"><div class="container"><div class="footer-grid"><div><a class="brand" href="#" style="font-size:36px">KING</a><p>KINGSHOP؛ فروشگاه محصولات دیجیتال بازی و اکسسوری‌های گیمینگ.</p></div><div><h3>دسترسی سریع</h3><p><a href="#fortnite">محصولات Fortnite</a><br><a href="#battlefield">محصولات Battlefield 6</a><br><a href="#accessories">آیتم‌های جانبی</a></p></div><div><h3>پشتیبانی</h3><p>راه‌های ارتباطی و قوانین خرید در زمان راه‌اندازی فروشگاه اضافه می‌شوند.</p></div></div><div class="copyright">© KINGSHOP — تمامی حقوق محفوظ است.</div></div></footer>
-<div class="auth-backdrop" id="authBackdrop" onclick="if(event.target===this)closeAuth()">
-  <div class="auth-card" role="dialog" aria-modal="true" aria-labelledby="authTitle">
-    <button class="auth-close" onclick="closeAuth()" aria-label="بستن">×</button>
-    <h2 id="authTitle">ساخت حساب KINGSHOP</h2><p class="auth-sub" id="authSubtitle">نام کاربری و رمز عبور دلخواهت را وارد کن.</p>
+<footer><div class="wrap foot"><span>© KINGSHOP</span><span>فروشگاه محصولات دیجیتال و گیمینگ</span></div></footer>
+
+<div class="overlay" id="authOverlay" role="dialog" aria-modal="true" aria-labelledby="authTitle">
+  <div class="modal">
+    <button class="close" onclick="closeAuth()" aria-label="بستن">×</button>
+    <h2 id="authTitle">ورود به حساب</h2><p class="sub" id="authSub">نام کاربری و رمز عبورت را وارد کن.</p>
     <form id="authForm">
-      <label for="authUsername">نام کاربری</label><input id="authUsername" name="username" minlength="3" maxlength="20" autocomplete="username" required pattern="[A-Za-z0-9_]{3,20}" placeholder="مثلاً KingPlayer">
-      <label for="authPassword">رمز عبور</label><input id="authPassword" name="password" type="password" minlength="10" maxlength="128" autocomplete="new-password" required placeholder="حداقل ۱۰ کاراکتر">
-      <div class="turnstile-wrap" id="turnstileBox"></div>
-      <div class="auth-message" id="authMessage" role="status"></div>
-      <div class="auth-actions"><button class="btn primary" type="submit" id="authSubmit">ساخت حساب</button></div>
+      <label for="username">نام کاربری</label><input id="username" name="username" autocomplete="username" minlength="3" maxlength="20" required pattern="[A-Za-z0-9_]+" placeholder="مثلاً king_user">
+      <label for="password">رمز عبور</label><input id="password" name="password" type="password" autocomplete="current-password" minlength="10" maxlength="128" required placeholder="حداقل ۱۰ کاراکتر">
+      <div id="captchaBox" class="captcha"></div>
+      <div class="message" id="authMessage" role="status"></div>
+      <div class="rowbtn"><button class="btn primary" id="submitAuth" type="submit">ورود</button><button class="btn" type="button" onclick="closeAuth()">انصراف</button></div>
     </form>
-    <button class="auth-switch" id="authSwitch" onclick="switchAuth()">قبلاً حساب ساختی؟ ورود</button>
+    <button class="switch" id="switchAuth" onclick="toggleAuth()">حساب نداری؟ ثبت‌نام کن</button>
   </div>
 </div>
 <div class="toast" id="toast"></div>
 <script>
-let cart=[];function toast(t){const e=document.getElementById('toast');e.textContent=t;e.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.style.display='none',2600)}
-function addToCart(name){cart.push(name);document.getElementById('count').textContent=new Intl.NumberFormat('fa-IR').format(cart.length);toast(name+' به سبد آزمایشی اضافه شد.')}
-function showCart(){toast(cart.length?'سبد آزمایشی: '+cart.join('، '):'سبد خرید خالی است.')}
-document.getElementById('search').addEventListener('input',e=>{let q=e.target.value.trim().toLowerCase();document.querySelectorAll('.product').forEach(p=>p.style.display=p.dataset.name.toLowerCase().includes(q)?'':'none')});
-let authMode='register',turnstileWidget=null,turnstileToken='';
-async function openAuth(mode='register'){authMode=mode;document.getElementById('authBackdrop').style.display='flex';document.getElementById('authMessage').textContent='';document.getElementById('authTitle').textContent=mode==='register'?'ساخت حساب KINGSHOP':'ورود به حساب';document.getElementById('authSubtitle').textContent=mode==='register'?'نام کاربری و رمز عبور دلخواهت را وارد کن.':'اطلاعات حساب خودت را وارد کن.';document.getElementById('authSubmit').textContent=mode==='register'?'ساخت حساب':'ورود';document.getElementById('authPassword').autocomplete=mode==='register'?'new-password':'current-password';document.getElementById('authSwitch').textContent=mode==='register'?'قبلاً حساب ساختی؟ ورود':'حساب نداری؟ ثبت‌نام';document.getElementById('turnstileBox').style.display=mode==='register'?'block':'none';turnstileToken='';if(mode==='register') await setupTurnstile();}
-function closeAuth(){document.getElementById('authBackdrop').style.display='none';}
-function switchAuth(){openAuth(authMode==='register'?'login':'register');}
-async function setupTurnstile(){const box=document.getElementById('turnstileBox');box.innerHTML='';try{const cfg=await fetch('/api/config').then(r=>r.json());if(!cfg.turnstileSiteKey||cfg.turnstileSiteKey.includes('PASTE_')){box.textContent='برای فعال‌شدن ثبت‌نام، ضدبات باید توسط مدیر سایت تنظیم شود.';return;}if(!window.turnstile){await new Promise((resolve,reject)=>{const sc=document.createElement('script');sc.src='https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit';sc.onload=resolve;sc.onerror=reject;document.head.appendChild(sc);});}turnstileWidget=window.turnstile.render(box,{sitekey:cfg.turnstileSiteKey,theme:'dark',callback:t=>turnstileToken=t,'expired-callback':()=>turnstileToken=''});}catch(e){box.textContent='بارگذاری ضدبات ناموفق بود. صفحه را دوباره باز کن.';}}
-document.getElementById('authForm').addEventListener('submit',async e=>{e.preventDefault();const msg=document.getElementById('authMessage'),btn=document.getElementById('authSubmit');msg.textContent='';const username=document.getElementById('authUsername').value.trim(),password=document.getElementById('authPassword').value;if(authMode==='register'&&!turnstileToken){msg.textContent='اول تأیید ضدبات را کامل کن.';return;}btn.disabled=true;btn.textContent='لطفاً صبر کن…';try{const r=await fetch('/api/'+(authMode==='register'?'register':'login'),{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify({username,password,turnstileToken})});const data=await r.json();if(!r.ok)throw new Error(data.error||'عملیات انجام نشد.');msg.style.color='#b9f6ca';msg.textContent=authMode==='register'?'حساب با موفقیت ساخته شد.':'با موفقیت وارد شدی.';setTimeout(()=>{closeAuth();toast('خوش آمدی '+data.user.username);},700);}catch(err){msg.style.color='#ffb6c1';msg.textContent=err.message;if(authMode==='register'&&window.turnstile&&turnstileWidget!==null){window.turnstile.reset(turnstileWidget);turnstileToken='';}}finally{btn.disabled=false;btn.textContent=authMode==='register'?'ساخت حساب':'ورود';}});
-(async()=>{try{const r=await fetch('/api/me');const d=await r.json();if(d.user){const b=document.querySelector('.actions.right button');b.textContent=d.user.username+' · خروج';b.onclick=async()=>{await fetch('/api/logout',{method:'POST'});location.reload();};}}catch{}})();
-</script></body></html>
+let authMode = "login";
+let turnstileSiteKey = "";
+let turnstileWidget = null;
+let cartCount = 0;
+const $ = id => document.getElementById(id);
+function toast(message) {
+  $("toast").textContent = message;
+  $("toast").style.display = "block";
+  clearTimeout(window.toastTimer);
+  window.toastTimer = setTimeout(() => $("toast").style.display = "none", 2600);
+}
+function openAuth(mode) {
+  authMode = mode;
+  $("authOverlay").style.display = "flex";
+  renderAuthMode();
+}
+function closeAuth() {
+  $("authOverlay").style.display = "none";
+  $("authMessage").textContent = "";
+}
+function toggleAuth() {
+  authMode = authMode === "login" ? "register" : "login";
+  renderAuthMode();
+}
+function renderAuthMode() {
+  const registering = authMode === "register";
+  $("authTitle").textContent = registering ? "ساخت حساب KINGSHOP" : "ورود به حساب";
+  $("authSub").textContent = registering ? "نام کاربری دلخواه و رمز عبور امن بساز." : "نام کاربری و رمز عبورت را وارد کن.";
+  $("submitAuth").textContent = registering ? "ساخت حساب" : "ورود";
+  $("switchAuth").textContent = registering ? "حساب داری؟ وارد شو" : "حساب نداری؟ ثبت‌نام کن";
+  $("password").autocomplete = registering ? "new-password" : "current-password";
+  $("captchaBox").style.display = registering ? "block" : "none";
+  $("authMessage").textContent = "";
+  if (registering) renderCaptcha();
+}
+function renderCaptcha() {
+  $("captchaBox").innerHTML = "";
+  turnstileWidget = null;
+  if (!turnstileSiteKey || !window.turnstile) return;
+  turnstileWidget = window.turnstile.render("#captchaBox", {
+    sitekey: turnstileSiteKey,
+    theme: "dark",
+    callback: () => {},
+    "expired-callback": () => { turnstileWidget = null; }
+  });
+}
+async function loadConfig() {
+  try {
+    const response = await fetch("/api/config", {credentials:"same-origin"});
+    const data = await response.json();
+    turnstileSiteKey = data.turnstileSiteKey || "";
+  } catch {}
+}
+async function refreshUser() {
+  try {
+    const response = await fetch("/api/me", {credentials:"same-origin"});
+    const data = await response.json();
+    $("authButton").textContent = data.user ? "خروج از " + data.user.username : "ورود / ثبت‌نام";
+    $("authButton").onclick = data.user ? logout : () => openAuth("login");
+  } catch {}
+}
+async function logout() {
+  await fetch("/api/logout", {method:"POST", credentials:"same-origin"});
+  await refreshUser();
+  toast("از حساب خارج شدی.");
+}
+$("authForm").addEventListener("submit", async event => {
+  event.preventDefault();
+  const username = $("username").value.trim();
+  const password = $("password").value;
+  const registering = authMode === "register";
+  let turnstileToken = "";
+  if (registering) {
+    if (!turnstileSiteKey || !window.turnstile || turnstileWidget === null) {
+      $("authMessage").textContent = "ضدبات هنوز تنظیم نشده است.";
+      return;
+    }
+    turnstileToken = window.turnstile.getResponse(turnstileWidget);
+    if (!turnstileToken) {
+      $("authMessage").textContent = "لطفاً تأیید ضدبات را انجام بده.";
+      return;
+    }
+  }
+  $("submitAuth").disabled = true;
+  $("authMessage").textContent = "در حال بررسی...";
+  try {
+    const response = await fetch(registering ? "/api/register" : "/api/login", {
+      method:"POST", credentials:"same-origin",
+      headers:{"content-type":"application/json"},
+      body:JSON.stringify({username,password,turnstileToken})
+    });
+    const data = await response.json();
+    if (!response.ok) throw new Error(data.error || "درخواست انجام نشد.");
+    closeAuth();
+    await refreshUser();
+    toast(registering ? "حساب ساخته شد." : "با موفقیت وارد شدی.");
+    $("authForm").reset();
+  } catch (error) {
+    $("authMessage").textContent = error.message || "خطای ارتباط با سرور.";
+    if (registering && window.turnstile && turnstileWidget !== null) window.turnstile.reset(turnstileWidget);
+  } finally {
+    $("submitAuth").disabled = false;
+  }
+});
+function showCart() {
+  toast(cartCount ? "سبد خرید آزمایشی است؛ ثبت سفارش هنوز فعال نیست." : "سبد خرید فعلاً خالی است.");
+}
+$("search").addEventListener("input", event => {
+  const query = event.target.value.trim().toLocaleLowerCase();
+  document.querySelectorAll(".product").forEach(card => {
+    card.style.display = card.dataset.name.toLocaleLowerCase().includes(query) ? "" : "none";
+  });
+});
+$("authOverlay").addEventListener("click", event => { if (event.target === $("authOverlay")) closeAuth(); });
+loadConfig().then(() => { if (authMode === "register") renderCaptcha(); });
+refreshUser();
+</script>
+</body></html>
