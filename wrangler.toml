@@ -1,4 +1,4 @@
-name = "kingshop"
+name = "kngshop"
 main = "src/index.js"
 compatibility_date = "2026-12-08"
 
@@ -9,9 +9,9 @@ run_worker_first = ["/api/*"]
 
 # بعداً اطلاعات دیتابیس واقعی خودت را در این بخش قرار بده.
 [[d1_databases]]
-binding = "DB"
-database_name = "YOUR_EXISTING_D1_DATABASE_NAME"
-database_id = "PASTE_YOUR_EXISTING_D1_DATABASE_ID"
+binding = "d1_databases"
+database_name = kingshop-db "YOUR_EXISTING_D1_DATABASE_NAME"
+database_id= 6eb826cd-e213-4f37-84bf-aceafdad340c "PASTE_YOUR_EXISTING_D1_DATABASE_ID"
 
 [vars]
 TURNSTILE_SITE_KEY = "PASTE_TURNSTILE_SITE_KEY"
