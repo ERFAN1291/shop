@@ -14,4 +14,4 @@ database_name ="kingshop-db"
 database_id="6eb826cd-e213-4f37-84bf-aceafdad340c"
 
 [vars]
-TURNSTILE_SITE_KEY = "PASTE_TURNSTILE_SITE_KEY"
+TURNSTILE_SITE_KEY="0x4AAAAAAGmUe02912Bx7Nuf"
