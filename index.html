@@ -35,7 +35,7 @@ footer{border-top:1px solid #2b2233;background:#0d0b12;padding:25px 0;color:var(
 @media(max-width:760px){.wrap{width:calc(100% - 26px)}.tools{grid-template-columns:1fr 1fr}.search{grid-column:1/-1;grid-row:1}.actions{grid-row:2}.actions.end{justify-content:flex-end}.hero{grid-template-columns:1fr}.banner{min-height:190px}.categories{grid-template-columns:1fr 1fr}.products{grid-template-columns:1fr 1fr}}
 @media(max-width:480px){.brand{font-size:47px}.products{grid-template-columns:1fr}.product{display:grid;grid-template-columns:110px 1fr}.product-art{height:100%;min-height:150px;font-size:43px}.product-info{padding:12px}.product p{min-height:0}.banner h1{font-size:23px}}
 </style>
-<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+<script id="turnstileScript" src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <div class="notice">KINGSHOP · فروشگاه محصولات دیجیتال و گیمینگ</div>
@@ -94,122 +94,252 @@ footer{border-top:1px solid #2b2233;background:#0d0b12;padding:25px 0;color:var(
   </div>
 </div>
 <div class="toast" id="toast"></div>
+
 <script>
 let authMode = "login";
 let turnstileSiteKey = "";
 let turnstileWidget = null;
+let turnstileToken = "";
+let captchaRenderVersion = 0;
+let configLoaded = false;
 let cartCount = 0;
+
 const $ = id => document.getElementById(id);
+
 function toast(message) {
   $("toast").textContent = message;
   $("toast").style.display = "block";
   clearTimeout(window.toastTimer);
   window.toastTimer = setTimeout(() => $("toast").style.display = "none", 2600);
 }
+
 function openAuth(mode) {
   authMode = mode;
   $("authOverlay").style.display = "flex";
   renderAuthMode();
 }
+
 function closeAuth() {
   $("authOverlay").style.display = "none";
   $("authMessage").textContent = "";
 }
+
 function toggleAuth() {
   authMode = authMode === "login" ? "register" : "login";
   renderAuthMode();
 }
+
 function renderAuthMode() {
   const registering = authMode === "register";
   $("authTitle").textContent = registering ? "ساخت حساب KINGSHOP" : "ورود به حساب";
-  $("authSub").textContent = registering ? "نام کاربری دلخواه و رمز عبور امن بساز." : "نام کاربری و رمز عبورت را وارد کن.";
+  $("authSub").textContent = registering
+    ? "نام کاربری دلخواه و رمز عبور امن بساز."
+    : "نام کاربری و رمز عبورت را وارد کن.";
   $("submitAuth").textContent = registering ? "ساخت حساب" : "ورود";
   $("switchAuth").textContent = registering ? "حساب داری؟ وارد شو" : "حساب نداری؟ ثبت‌نام کن";
   $("password").autocomplete = registering ? "new-password" : "current-password";
   $("captchaBox").style.display = registering ? "block" : "none";
   $("authMessage").textContent = "";
+
   if (registering) renderCaptcha();
+  else {
+    captchaRenderVersion++;
+    turnstileToken = "";
+    turnstileWidget = null;
+    $("captchaBox").innerHTML = "";
+  }
 }
-function renderCaptcha() {
-  $("captchaBox").innerHTML = "";
-  turnstileWidget = null;
-  if (!turnstileSiteKey || !window.turnstile) return;
-  turnstileWidget = window.turnstile.render("#captchaBox", {
-    sitekey: turnstileSiteKey,
-    theme: "dark",
-    callback: () => {},
-    "expired-callback": () => { turnstileWidget = null; }
-  });
+
+async function waitForTurnstile(timeout = 20000) {
+  const started = Date.now();
+
+  while (Date.now() - started < timeout) {
+    if (window.turnstile && typeof window.turnstile.render === "function") {
+      await new Promise(resolve => window.turnstile.ready(resolve));
+      return true;
+    }
+    await new Promise(resolve => setTimeout(resolve, 150));
+  }
+  return false;
 }
+
 async function loadConfig() {
   try {
-    const response = await fetch("/api/config", {credentials:"same-origin"});
+    const response = await fetch("/api/config", {
+      credentials: "same-origin",
+      cache: "no-store"
+    });
+    if (!response.ok) throw new Error("Config HTTP " + response.status);
+
     const data = await response.json();
     turnstileSiteKey = data.turnstileSiteKey || "";
-  } catch {}
+    configLoaded = Boolean(turnstileSiteKey);
+
+    if (!configLoaded) console.error("TURNSTILE_SITE_KEY is empty in Worker.");
+  } catch (error) {
+    configLoaded = false;
+    console.error("Could not load Turnstile config:", error);
+  }
 }
+
+const configPromise = loadConfig();
+
+async function renderCaptcha() {
+  const version = ++captchaRenderVersion;
+  const box = $("captchaBox");
+
+  box.innerHTML = "";
+  turnstileWidget = null;
+  turnstileToken = "";
+
+  box.textContent = "در حال آماده‌سازی ضدبات...";
+
+  await configPromise;
+  if (version !== captchaRenderVersion) return;
+
+  if (!configLoaded) {
+    box.textContent = "کلید عمومی ضدبات دریافت نشد. تنظیمات Worker را بررسی کن.";
+    return;
+  }
+
+  box.textContent = "در حال بارگذاری ضدبات...";
+
+  const ready = await waitForTurnstile();
+  if (version !== captchaRenderVersion) return;
+
+  if (!ready) {
+    box.textContent = "Cloudflare بارگذاری نشد. اتصال اینترنت یا مسدودبودن اسکریپت را بررسی کن.";
+    return;
+  }
+
+  box.innerHTML = "";
+
+  try {
+    turnstileWidget = window.turnstile.render(box, {
+      sitekey: turnstileSiteKey,
+      theme: "dark",
+      callback: token => {
+        turnstileToken = token;
+        $("authMessage").textContent = "";
+      },
+      "expired-callback": () => {
+        turnstileToken = "";
+      },
+      "error-callback": () => {
+        turnstileToken = "";
+        $("authMessage").textContent = "بارگذاری ضدبات ناموفق بود. صفحه را تازه‌سازی کن.";
+      }
+    });
+  } catch (error) {
+    console.error("Turnstile render failed:", error);
+    box.textContent = "نمایش ضدبات ناموفق بود. تنظیمات دامنه و Site Key را بررسی کن.";
+    turnstileWidget = null;
+  }
+}
+
 async function refreshUser() {
   try {
-    const response = await fetch("/api/me", {credentials:"same-origin"});
+    const response = await fetch("/api/me", {
+      credentials: "same-origin",
+      cache: "no-store"
+    });
     const data = await response.json();
-    $("authButton").textContent = data.user ? "خروج از " + data.user.username : "ورود / ثبت‌نام";
-    $("authButton").onclick = data.user ? logout : () => openAuth("login");
-  } catch {}
+
+    $("authButton").textContent = data.user
+      ? "خروج از " + data.user.username
+      : "ورود / ثبت‌نام";
+
+    $("authButton").onclick = data.user
+      ? logout
+      : () => openAuth("login");
+  } catch (error) {
+    console.error("User refresh failed:", error);
+  }
 }
+
 async function logout() {
-  await fetch("/api/logout", {method:"POST", credentials:"same-origin"});
-  await refreshUser();
-  toast("از حساب خارج شدی.");
+  try {
+    const response = await fetch("/api/logout", {
+      method: "POST",
+      credentials: "same-origin"
+    });
+    if (!response.ok) throw new Error("Logout failed");
+
+    await refreshUser();
+    toast("از حساب خارج شدی.");
+  } catch (error) {
+    toast("خروج انجام نشد. دوباره تلاش کن.");
+  }
 }
+
 $("authForm").addEventListener("submit", async event => {
   event.preventDefault();
+
   const username = $("username").value.trim();
   const password = $("password").value;
   const registering = authMode === "register";
-  let turnstileToken = "";
-  if (registering) {
-    if (!turnstileSiteKey || !window.turnstile || turnstileWidget === null) {
-      $("authMessage").textContent = "ضدبات هنوز تنظیم نشده است.";
-      return;
-    }
-    turnstileToken = window.turnstile.getResponse(turnstileWidget);
-    if (!turnstileToken) {
-      $("authMessage").textContent = "لطفاً تأیید ضدبات را انجام بده.";
-      return;
-    }
+
+  if (registering && !turnstileToken) {
+    $("authMessage").textContent = "لطفاً ابتدا تأیید ضدبات را انجام بده.";
+    return;
   }
+
   $("submitAuth").disabled = true;
   $("authMessage").textContent = "در حال بررسی...";
+
   try {
     const response = await fetch(registering ? "/api/register" : "/api/login", {
-      method:"POST", credentials:"same-origin",
-      headers:{"content-type":"application/json"},
-      body:JSON.stringify({username,password,turnstileToken})
+      method: "POST",
+      credentials: "same-origin",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({
+        username,
+        password,
+        turnstileToken: registering ? turnstileToken : ""
+      })
     });
+
     const data = await response.json();
     if (!response.ok) throw new Error(data.error || "درخواست انجام نشد.");
+
     closeAuth();
+    $("authForm").reset();
+    turnstileToken = "";
+    turnstileWidget = null;
+
     await refreshUser();
     toast(registering ? "حساب ساخته شد." : "با موفقیت وارد شدی.");
-    $("authForm").reset();
+
   } catch (error) {
     $("authMessage").textContent = error.message || "خطای ارتباط با سرور.";
-    if (registering && window.turnstile && turnstileWidget !== null) window.turnstile.reset(turnstileWidget);
+
+    if (registering && turnstileWidget !== null && window.turnstile) {
+      turnstileToken = "";
+      window.turnstile.reset(turnstileWidget);
+    }
   } finally {
     $("submitAuth").disabled = false;
   }
 });
+
 function showCart() {
-  toast(cartCount ? "سبد خرید آزمایشی است؛ ثبت سفارش هنوز فعال نیست." : "سبد خرید فعلاً خالی است.");
+  toast(cartCount
+    ? "سبد خرید آزمایشی است؛ ثبت سفارش هنوز فعال نیست."
+    : "سبد خرید فعلاً خالی است.");
 }
+
 $("search").addEventListener("input", event => {
   const query = event.target.value.trim().toLocaleLowerCase();
   document.querySelectorAll(".product").forEach(card => {
     card.style.display = card.dataset.name.toLocaleLowerCase().includes(query) ? "" : "none";
   });
 });
-$("authOverlay").addEventListener("click", event => { if (event.target === $("authOverlay")) closeAuth(); });
-loadConfig().then(() => { if (authMode === "register") renderCaptcha(); });
+
+$("authOverlay").addEventListener("click", event => {
+  if (event.target === $("authOverlay")) closeAuth();
+});
+
 refreshUser();
 </script>
-</body></html>
+</body>
+</html>
