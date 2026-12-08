@@ -1,5 +1,5 @@
 name = "kngshop"
-main = "src/index.js"
+main = "src/worker/index.js"
 compatibility_date = "2026-12-08"
 
 [assets]
